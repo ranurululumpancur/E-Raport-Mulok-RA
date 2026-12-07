@@ -374,6 +374,25 @@
             </button>
           </div>
 
+          <!-- Akses Cepat Akun Bawaan -->
+          <div class="pt-2 border-t border-slate-100">
+            <p class="text-[11px] font-semibold text-slate-400 text-center mb-1.5">Isi Cepat Akun Bawaan</p>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <button type="button" onclick="fillDemoLogin('admin', '123')"
+                class="py-1.5 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200/80 cursor-pointer">
+                Admin
+              </button>
+              <button type="button" onclick="fillDemoLogin('walia1', '123')"
+                class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold border border-slate-200 cursor-pointer">
+                Wali A1
+              </button>
+              <button type="button" onclick="fillDemoLogin('walib1', '123')"
+                class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold border border-slate-200 cursor-pointer">
+                Wali B1
+              </button>
+            </div>
+          </div>
+
           <p class="text-center text-[11px] text-slate-400 pt-2">
             @2026 - Aplikasi ini dibuat oleh Alma1120 - 08585-9995-783
           </p>
@@ -1650,7 +1669,7 @@
           npsn: "69742185",
           email: "ranurululumpancur@gmail.com",
           phone: "+6282143691067",
-          logoUrl: https://drive.google.com/file/d/1BdVPQvT_SYuzPZMTX493YC_1br2LAFGn/view?usp=drive_link,
+          logoUrl: "",
           address: "Bangunsari Rt. 14 Rw. 03 Ds. Pancur Kec. Mayong Kab. Jepara 59465",
           tahunAjaran: "2025/2026",
           semester: "1",
@@ -1694,11 +1713,14 @@
         if (!raw) return createInitialState();
         const parsed = JSON.parse(raw);
         const fallback = createInitialState();
+        const mergedUsers = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : fallback.users;
+        const hasAdmin = mergedUsers.some((u) => u.role === "admin" || u.username === "admin");
+        const finalUsers = hasAdmin ? mergedUsers : [...fallback.users, ...mergedUsers];
         return {
           ...fallback,
           ...parsed,
           school: { ...fallback.school, ...(parsed.school || {}) },
-          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : fallback.users,
+          users: finalUsers,
           classes: Array.isArray(parsed.classes) && parsed.classes.length ? parsed.classes : fallback.classes,
           students: Array.isArray(parsed.students) ? parsed.students : fallback.students,
           targets: parsed.targets && typeof parsed.targets === "object" ? parsed.targets : fallback.targets,
@@ -1907,6 +1929,15 @@
     }
 
     // ==================== AUTENTIKASI & NAVIGASI ====================
+    function fillDemoLogin(username, password) {
+      const userEl = document.getElementById("loginUsername");
+      const passEl = document.getElementById("loginPassword");
+      const errEl = document.getElementById("loginError");
+      if (userEl) userEl.value = username;
+      if (passEl) passEl.value = password;
+      if (errEl) errEl.classList.add("hidden");
+    }
+
     function toggleLoginPasswordVisibility() {
       const input = document.getElementById("loginPassword");
       if (!input) return;
@@ -1914,27 +1945,40 @@
     }
 
     function showLoginHelp() {
-      showToast("Hubungi Admin RA untuk pembuatan atau reset akun Wali Kelas.");
+      showToast("Akun bawaan: admin / 123, walia1 / 123, atau walib1 / 123.");
     }
 
     function handleLogin(event) {
-      event.preventDefault();
+      if (event && typeof event.preventDefault === "function") {
+        event.preventDefault();
+      }
       const username = (document.getElementById("loginUsername")?.value || "").trim().toLowerCase();
       const password = (document.getElementById("loginPassword")?.value || "").trim();
       const errEl = document.getElementById("loginError");
 
+      if (!Array.isArray(appState.users) || !appState.users.length) {
+        appState.users = createInitialState().users;
+      }
+
       const found = appState.users.find(
-        (u) => u.username.toLowerCase() === username && u.password === password
+        (u) => String(u.username || "").trim().toLowerCase() === username && String(u.password || "").trim() === password
       );
 
       if (!found) {
-        if (errEl) errEl.classList.remove("hidden");
+        if (errEl) {
+          errEl.textContent = "Username atau password tidak sesuai (contoh: admin / 123).";
+          errEl.classList.remove("hidden");
+        }
         return;
       }
 
       if (errEl) errEl.classList.add("hidden");
       currentUserId = found.id;
-      sessionStorage.setItem(SESSION_KEY, found.id);
+      try {
+        sessionStorage.setItem(SESSION_KEY, found.id);
+      } catch (e) {
+        // Abaikan jika sessionStorage dibatasi
+      }
       initializeWorkspace();
       showToast(`Selamat datang, ${found.name}`);
     }
@@ -3341,6 +3385,46 @@
     }
 
     // ==================== INISIALISASI SAAT HALAMAN DIMUAT ====================
+    Object.assign(window, {
+      fillDemoLogin,
+      toggleLoginPasswordVisibility,
+      showLoginHelp,
+      handleLogin,
+      handleLogout,
+      toggleMobileSidebar,
+      switchTab,
+      saveSchoolSettings,
+      renderSiswaTab,
+      handleAddSiswa,
+      deleteSiswa,
+      downloadSiswaCsv,
+      handleUploadSiswaCsv,
+      renderMulokTab,
+      toggleTargetMateri,
+      handleAddManualCategory,
+      deleteManualCategory,
+      handleAddManualMateri,
+      deleteManualMateri,
+      onChangeInputKelas,
+      renderInputRaportForm,
+      setStudentScore,
+      onChangeCetakKelas,
+      renderReportCard,
+      printReportCard,
+      startEditClassAndWali,
+      cancelEditClassAndWali,
+      saveEditClassAndWali,
+      requestDeleteClassAndWali,
+      cancelDeleteClassAndWali,
+      confirmDeleteClassAndWali,
+      handleAddClassAndWali,
+      resetAllAppData,
+      cancelResetAllAppData,
+      confirmResetAllAppData,
+      handleConnectFirebaseFromUi,
+      handleDisconnectFirebaseFromUi
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       if (currentUserId && getCurrentUser()) {
         initializeWorkspace();

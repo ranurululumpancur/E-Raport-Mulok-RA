@@ -1077,10 +1077,28 @@
                       <th class="py-3 px-4">Wali Kelas</th>
                       <th class="py-3 px-4">Username</th>
                       <th class="py-3 px-4">Password</th>
+                      <th class="py-3 px-4 w-44">Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="adminClassTableBody" class="divide-y divide-slate-100"></tbody>
                 </table>
+              </div>
+
+              <!-- Kotak Konfirmasi Hapus Kelompok & Akun Wali Kelas -->
+              <div id="deleteClassConfirmBox" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-3">
+                <p id="deleteClassConfirmText" class="text-xs sm:text-sm font-semibold text-rose-800">
+                  Yakin ingin menghapus kelompok dan akun wali kelas ini?
+                </p>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="confirmDeleteClassAndWali()"
+                    class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+                    Ya, Hapus
+                  </button>
+                  <button type="button" onclick="cancelDeleteClassAndWali()"
+                    class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">
+                    Batal
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1159,7 +1177,7 @@
 
   <!-- ==================== FIREBASE CLOUD SYNC MODULE ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getAuth,
       signInAnonymously,
@@ -1203,6 +1221,7 @@
     let auth = null;
     let db = null;
     let currentCloudUser = null;
+    let isFirestoreConnected = false;
     let isRemoteUpdating = false;
     let unsubscribeWorkspace = null;
 
@@ -1246,7 +1265,7 @@
     }
 
     function getWorkspaceDocRef() {
-      if (!db || !currentCloudUser) return null;
+      if (!db) return null;
       return doc(db, "artifacts", appId, "public", "data", "raport_mulok_state", "main_workspace");
     }
 
@@ -1262,7 +1281,7 @@
         customCategories: Array.isArray(s.customCategories) ? s.customCategories : [],
         customMateri: Array.isArray(s.customMateri) ? s.customMateri : [],
         updatedAt: Date.now(),
-        updatedBy: currentCloudUser ? currentCloudUser.uid : "unknown"
+        updatedBy: currentCloudUser ? currentCloudUser.uid : "public_client"
       };
     }
 
@@ -1322,7 +1341,7 @@
     }
 
     async function pushWorkspaceToCloud(forceOverwrite = false) {
-      if (!currentCloudUser || !db || isRemoteUpdating) return;
+      if (!db || isRemoteUpdating) return;
       const docRef = getWorkspaceDocRef();
       if (!docRef) return;
 
@@ -1339,14 +1358,17 @@
         } else {
           await setDoc(docRef, payload);
         }
+        isFirestoreConnected = true;
         updateCloudBadge("online", "Cloud Aktif");
       } catch (err) {
+        isFirestoreConnected = false;
         updateCloudBadge("offline", "Mode Lokal");
+        console.warn("Firestore write gagal (periksa Security Rules / Auth):", err?.message || err);
       }
     }
 
     function subscribeWorkspaceListener() {
-      if (!currentCloudUser || !db) return;
+      if (!db) return;
       if (typeof unsubscribeWorkspace === "function") {
         unsubscribeWorkspace();
         unsubscribeWorkspace = null;
@@ -1366,19 +1388,24 @@
           });
 
           if (foundDoc) {
+            isFirestoreConnected = true;
             applyCloudSnapshotData(foundDoc);
             updateCloudBadge("online", "Cloud Aktif");
           } else if (docRef) {
             try {
               await setDoc(docRef, serializeStateForCloud());
+              isFirestoreConnected = true;
               updateCloudBadge("online", "Cloud Aktif");
             } catch (e) {
+              isFirestoreConnected = false;
               updateCloudBadge("offline", "Mode Lokal");
             }
           }
         },
-        () => {
+        (err) => {
+          isFirestoreConnected = false;
           updateCloudBadge("offline", "Mode Lokal");
+          console.warn("Firestore listener gagal (periksa Security Rules / Auth):", err?.message || err);
         }
       );
     }
@@ -1418,6 +1445,7 @@
     window.disconnectFirebaseConfig = function () {
       firebaseConfig = null;
       currentCloudUser = null;
+      isFirestoreConnected = false;
       if (typeof unsubscribeWorkspace === "function") {
         unsubscribeWorkspace();
         unsubscribeWorkspace = null;
@@ -1436,7 +1464,7 @@
     window.getFirebaseConfigStatus = function () {
       const cfg = resolveFirebaseConfig();
       return {
-        connected: Boolean(cfg && cfg.apiKey && currentCloudUser),
+        connected: Boolean(cfg && cfg.apiKey && (isFirestoreConnected || currentCloudUser)),
         hasConfig: Boolean(cfg && cfg.apiKey),
         projectId: cfg?.projectId || "",
         rawJson: cfg ? JSON.stringify(cfg, null, 2) : ""
@@ -1495,13 +1523,18 @@
     async function initFirebaseConnection() {
       const activeConfig = resolveFirebaseConfig();
       if (!activeConfig || !activeConfig.apiKey) {
+        isFirestoreConnected = false;
         updateCloudBadge("offline", "Mode Lokal");
         return;
       }
 
       try {
         updateCloudBadge("syncing", "Menghubungkan...");
-        const app = initializeApp(activeConfig);
+        const existingApps = getApps();
+        const app = existingApps.length
+          ? (existingApps.find((a) => a.options?.projectId === activeConfig.projectId) || initializeApp(activeConfig, `raport-${Date.now()}`))
+          : initializeApp(activeConfig);
+
         auth = getAuth(app);
         db = getFirestore(app);
 
@@ -1509,17 +1542,21 @@
           currentCloudUser = user || null;
           if (currentCloudUser) {
             subscribeWorkspaceListener();
-          } else {
-            updateCloudBadge("offline", "Mode Lokal");
           }
         });
 
-        if (initialAuthToken) {
-          await signInWithCustomToken(auth, initialAuthToken);
-        } else {
-          await signInAnonymously(auth);
+        try {
+          if (initialAuthToken) {
+            await signInWithCustomToken(auth, initialAuthToken);
+          } else {
+            await signInAnonymously(auth);
+          }
+        } catch (authErr) {
+          // Tetap coba hubungkan Firestore (mendukung Rules publik tanpa Anonymous Auth)
+          subscribeWorkspaceListener();
         }
       } catch (err) {
+        isFirestoreConnected = false;
         updateCloudBadge("offline", "Mode Lokal");
       }
     }
@@ -1613,7 +1650,7 @@
           npsn: "69742185",
           email: "ranurululumpancur@gmail.com",
           phone: "+6282143691067",
-          logoUrl: "",
+          logoUrl: https://drive.google.com/file/d/1BdVPQvT_SYuzPZMTX493YC_1br2LAFGn/view?usp=drive_link,
           address: "Bangunsari Rt. 14 Rw. 03 Ds. Pancur Kec. Mayong Kab. Jepara 59465",
           tahunAjaran: "2025/2026",
           semester: "1",
@@ -2963,6 +3000,9 @@
     }
 
     // ==================== MENU SETTING ====================
+    let editingClassId = null;
+    let pendingDeleteClassId = null;
+
     function renderSettingTab() {
       const user = getCurrentUser();
       const isAdmin = Boolean(user && user.role === "admin");
@@ -3010,19 +3050,72 @@
       if (isAdmin) {
         const tbody = document.getElementById("adminClassTableBody");
         if (tbody) {
-          tbody.innerHTML = appState.classes
-            .map((cls) => {
-              const waliUser = appState.users.find((u) => u.role === "wali_kelas" && u.classId === cls.id);
-              return `
-                <tr>
-                  <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(cls.name)}</td>
-                  <td class="py-3 px-4 text-slate-700">${escapeHtml(cls.waliName)}</td>
-                  <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.username : "-")}</td>
-                  <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.password : "-")}</td>
-                </tr>
-              `;
-            })
-            .join("");
+          if (!appState.classes.length) {
+            tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">Belum ada kelompok atau akun wali kelas.</td></tr>`;
+          } else {
+            tbody.innerHTML = appState.classes
+              .map((cls) => {
+                const waliUser = appState.users.find((u) => u.role === "wali_kelas" && u.classId === cls.id);
+                const isEditing = editingClassId === cls.id;
+
+                if (isEditing) {
+                  return `
+                    <tr class="bg-emerald-50/50">
+                      <td class="py-2.5 px-3">
+                        <input id="editClassName_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(cls.name)}"
+                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <input id="editWaliName_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(cls.waliName)}"
+                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <input id="editWaliUsername_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(waliUser ? waliUser.username : "")}"
+                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono text-xs text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <input id="editWaliPassword_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(waliUser ? waliUser.password : "123")}"
+                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono text-xs text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
+                      </td>
+                      <td class="py-2.5 px-3">
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" onclick="saveEditClassAndWali('${escapeHtml(cls.id)}')"
+                            class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+                            Simpan
+                          </button>
+                          <button type="button" onclick="cancelEditClassAndWali()"
+                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+                            Batal
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }
+
+                return `
+                  <tr class="hover:bg-slate-50/80 ui-smooth-transition">
+                    <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(cls.name)}</td>
+                    <td class="py-3 px-4 text-slate-700">${escapeHtml(cls.waliName)}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.username : "-")}</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.password : "-")}</td>
+                    <td class="py-3 px-4">
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="startEditClassAndWali('${escapeHtml(cls.id)}')"
+                          class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold cursor-pointer">
+                          Edit
+                        </button>
+                        <button type="button" onclick="requestDeleteClassAndWali('${escapeHtml(cls.id)}')"
+                          class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">
+                          Hapus
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join("");
+          }
         }
       }
 
@@ -3033,6 +3126,126 @@
         settingPanelEl.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("is-revealed"));
         initScrollReveal(settingPanelEl);
       }
+    }
+
+    function startEditClassAndWali(classId) {
+      editingClassId = classId;
+      cancelDeleteClassAndWali();
+      renderSettingTab();
+    }
+
+    function cancelEditClassAndWali() {
+      editingClassId = null;
+      renderSettingTab();
+    }
+
+    function saveEditClassAndWali(classId) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "admin") {
+        showToast("Hanya Admin yang dapat mengubah data kelompok & wali kelas.");
+        return;
+      }
+
+      const className = (document.getElementById(`editClassName_${classId}`)?.value || "").trim();
+      const waliName = (document.getElementById(`editWaliName_${classId}`)?.value || "").trim();
+      const username = (document.getElementById(`editWaliUsername_${classId}`)?.value || "").trim().toLowerCase();
+      const password = (document.getElementById(`editWaliPassword_${classId}`)?.value || "").trim();
+
+      if (!className || !waliName || !username || !password) {
+        showToast("Semua kolom kelompok, wali kelas, username, dan password wajib diisi.");
+        return;
+      }
+
+      const existingWali = appState.users.find((u) => u.role === "wali_kelas" && u.classId === classId);
+      const duplicateUser = appState.users.find(
+        (u) => u.username.toLowerCase() === username && (!existingWali || u.id !== existingWali.id)
+      );
+      if (duplicateUser) {
+        showToast(`Username "${username}" sudah digunakan akun lain.`);
+        return;
+      }
+
+      const targetClass = appState.classes.find((c) => c.id === classId);
+      if (targetClass) {
+        targetClass.name = className;
+        targetClass.waliName = waliName;
+      }
+
+      if (existingWali) {
+        existingWali.name = waliName;
+        existingWali.username = username;
+        existingWali.password = password;
+      } else {
+        appState.users.push({
+          id: `u-wali-${Date.now()}`,
+          name: waliName,
+          username,
+          password,
+          role: "wali_kelas",
+          classId
+        });
+      }
+
+      editingClassId = null;
+      saveAppState();
+      renderSettingTab();
+      showToast(`Data "${className}" & wali kelas berhasil diperbarui.`);
+    }
+
+    function requestDeleteClassAndWali(classId) {
+      const targetClass = appState.classes.find((c) => c.id === classId);
+      if (!targetClass) return;
+
+      pendingDeleteClassId = classId;
+      editingClassId = null;
+      renderSettingTab();
+
+      const box = document.getElementById("deleteClassConfirmBox");
+      const text = document.getElementById("deleteClassConfirmText");
+      const studentCount = appState.students.filter((s) => s.classId === classId).length;
+      if (text) {
+        text.textContent = studentCount > 0
+          ? `Yakin ingin menghapus "${targetClass.name}" beserta akun wali kelasnya? (${studentCount} siswa di kelompok ini juga akan terhapus).`
+          : `Yakin ingin menghapus "${targetClass.name}" beserta akun wali kelasnya?`;
+      }
+      if (box) box.classList.remove("hidden");
+    }
+
+    function cancelDeleteClassAndWali() {
+      pendingDeleteClassId = null;
+      document.getElementById("deleteClassConfirmBox")?.classList.add("hidden");
+    }
+
+    function confirmDeleteClassAndWali() {
+      const user = getCurrentUser();
+      if (!user || user.role !== "admin" || !pendingDeleteClassId) {
+        cancelDeleteClassAndWali();
+        return;
+      }
+
+      const classId = pendingDeleteClassId;
+      const targetClass = appState.classes.find((c) => c.id === classId);
+
+      appState.classes = appState.classes.filter((c) => c.id !== classId);
+      appState.users = appState.users.filter((u) => !(u.role === "wali_kelas" && u.classId === classId));
+
+      const removedStudentIds = new Set(
+        appState.students.filter((s) => s.classId === classId).map((s) => s.id)
+      );
+      appState.students = appState.students.filter((s) => s.classId !== classId);
+      if (appState.scores) {
+        removedStudentIds.forEach((stId) => {
+          delete appState.scores[stId];
+        });
+      }
+      if (appState.targets && appState.targets[classId]) {
+        delete appState.targets[classId];
+      }
+
+      saveAppState();
+      cancelDeleteClassAndWali();
+      renderSettingTab();
+      showToast(`Kelompok "${targetClass ? targetClass.name : ""}" & akun wali kelas dihapus.`);
     }
 
     function handleAddClassAndWali(event) {

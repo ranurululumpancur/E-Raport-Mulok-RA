@@ -15,44 +15,24 @@
 
     /* ==================== MODERN INTERACTIVE UI ANIMATIONS ==================== */
     @keyframes animatedGradientShift {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     @keyframes uiFadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes uiSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes uiFloatGentle {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-6px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     .animated-gradient-bg {
@@ -182,7 +162,6 @@
       border-bottom-color: #059669;
     }
 
-    /* Hormati preferensi aksesibilitas gerak minimal */
     @media (prefers-reduced-motion: reduce) {
       .animated-gradient-bg,
       .anim-fade-in,
@@ -213,23 +192,19 @@
         padding: 0 !important;
         margin: 0 !important;
       }
-
       .animated-gradient-bg,
       .anim-float,
       .anim-float-slow {
         animation: none !important;
         background: #ffffff !important;
       }
-
       .reveal-on-scroll {
         opacity: 1 !important;
         transform: none !important;
       }
-
       .no-print {
         display: none !important;
       }
-
       .print-only-container {
         box-shadow: none !important;
         border: none !important;
@@ -237,7 +212,6 @@
         margin: 0 !important;
         max-width: 100% !important;
       }
-
       .report-sheet {
         box-shadow: none !important;
         border: 1px solid #cbd5e1 !important;
@@ -246,12 +220,10 @@
         width: 100% !important;
         max-width: 210mm !important;
       }
-
       .avoid-break {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-
       tr {
         break-inside: avoid;
         page-break-inside: avoid;
@@ -265,7 +237,6 @@
     <div class="w-full max-w-[390px] login-card-shell anim-fade-slide-up ui-card-hover">
       <!-- Header Gelombang Hijau dengan Pola Kontur & Badge App -->
       <div class="login-wave-header">
-        <!-- Pola Garis Kontur Topografi Lembut -->
         <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <path d="M-20 35C45 10 95 65 165 40C235 15 290 75 420 30" stroke="#ecfdf5" stroke-width="1.6" />
           <path d="M-20 62C55 38 110 92 180 65C250 38 305 98 420 56" stroke="#ecfdf5" stroke-width="1.4" />
@@ -274,7 +245,6 @@
           <ellipse cx="285" cy="54" rx="54" ry="20" transform="rotate(10 285 54)" stroke="#ffffff" stroke-width="1.2" />
         </svg>
 
-        <!-- Identitas Aplikasi di Area Hijau -->
         <div class="relative z-10 px-6 pt-5 flex items-center justify-between text-white">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs border border-white/30 flex items-center justify-center anim-float">
@@ -293,7 +263,6 @@
           </span>
         </div>
 
-        <!-- Gelombang Putih Pemisah Bawah Header -->
         <svg class="absolute bottom-0 left-0 w-full h-11 text-white pointer-events-none" viewBox="0 0 400 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <path d="M0 24C85 52 155 -4 255 24C325 44 370 26 400 14V60H0V24Z" fill="currentColor" />
         </svg>
@@ -374,26 +343,7 @@
             </button>
           </div>
 
-          <!-- Akses Cepat Akun Bawaan -->
-          <div class="pt-2 border-t border-slate-100">
-            <p class="text-[11px] font-semibold text-slate-400 text-center mb-1.5">Isi Cepat Akun Bawaan</p>
-            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-              <button type="button" onclick="fillDemoLogin('admin', '123')"
-                class="py-1.5 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200/80 cursor-pointer">
-                Admin
-              </button>
-              <button type="button" onclick="fillDemoLogin('walia1', '123')"
-                class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold border border-slate-200 cursor-pointer">
-                Wali A1
-              </button>
-              <button type="button" onclick="fillDemoLogin('walib1', '123')"
-                class="py-1.5 px-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold border border-slate-200 cursor-pointer">
-                Wali B1
-              </button>
-            </div>
-          </div>
-
-          <p class="text-center text-[11px] text-slate-400 pt-2">
+          <p class="text-center text-[11px] text-slate-500 font-medium pt-2">
             @2026 - Aplikasi ini dibuat oleh Alma1120 - 08585-9995-783
           </p>
         </form>
@@ -404,8 +354,8 @@
   <!-- ==================== 2. HALAMAN UTAMA APLIKASI (SIDEBAR + KONTEN) ==================== -->
   <div id="appView" class="hidden min-h-screen animated-gradient-bg">
     <!-- Top Bar -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-emerald-100/90 no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-17 py-2.5 flex items-center justify-between gap-3">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-100/90 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button id="toggleSidebarBtn" type="button" onclick="toggleMobileSidebar()"
             class="lg:hidden p-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 ui-micro-btn cursor-pointer"
@@ -451,14 +401,14 @@
     </header>
 
     <!-- Container Sidebar + Konten -->
-    <div class="max-w-7xl mx-auto flex relative">
+    <div class="max-w-7xl mx-auto flex relative items-start">
       <!-- Backdrop Mobile -->
       <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"
         class="hidden fixed inset-0 bg-slate-900/30 backdrop-blur-[1px] z-30 lg:hidden ui-smooth-transition no-print"></div>
 
-      <!-- Sidebar Navigasi -->
+      <!-- Sidebar Navigasi (Sticky di desktop agar tidak ikut tergulung & tidak memotong header) -->
       <aside id="mainSidebar"
-        class="fixed lg:static inset-y-0 left-0 z-40 w-72 lg:w-64 shrink-0 bg-white/95 backdrop-blur-md border-r border-emerald-100/90 p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col justify-between min-h-[calc(100vh-4.25rem)] no-print">
+        class="fixed lg:sticky top-0 lg:top-[61px] left-0 z-40 lg:z-20 w-72 lg:w-64 shrink-0 bg-white/95 backdrop-blur-md border-r border-emerald-100/90 p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col justify-between h-screen lg:h-[calc(100vh-61px)] overflow-y-auto no-print">
         <div class="space-y-1.5">
           <p class="px-3 pt-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Menu Utama
@@ -505,7 +455,7 @@
                   d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
               </svg>
             </span>
-            <span>Upload & Unduh Siswa</span>
+            <span>Upload &amp; Unduh Siswa</span>
           </button>
 
           <button type="button" data-tab="mulok" onclick="switchTab('mulok')"
@@ -557,7 +507,7 @@
         </div>
 
         <!-- Kartu Info Ramah Anak di Bagian Bawah Sidebar -->
-        <div class="mt-6 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-sky-50 to-pink-50 border border-emerald-100 ui-card-hover">
+        <div class="mt-6 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 via-sky-50 to-pink-50 border border-emerald-100 ui-card-hover shrink-0">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-white shadow-xs flex items-center justify-center text-amber-500 shrink-0 anim-float-slow">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -622,7 +572,7 @@
             </div>
           </div>
 
-          <!-- 4 Kartu Statistik Utama dengan Animated Counter -->
+          <!-- 4 Kartu Statistik Utama -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl border border-emerald-100 p-5 shadow-2xs ui-card-hover reveal-on-scroll">
               <div class="flex items-center justify-between">
@@ -659,7 +609,7 @@
               <div class="w-full h-2.5 bg-pink-50 rounded-full overflow-hidden mt-3 border border-pink-100">
                 <div id="statAvgProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-pink-400 rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
               </div>
-              <p class="text-xs text-slate-500 mt-2">Persentase predikat BSH & SAB</p>
+              <p class="text-xs text-slate-500 mt-2">Persentase predikat BSH &amp; SAB</p>
             </div>
           </div>
 
@@ -689,8 +639,8 @@
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs ui-card-hover reveal-on-scroll">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
               <div>
-                <h2 class="text-lg font-bold text-slate-800">Identitas & Kop Lembaga</h2>
-                <p class="text-xs sm:text-sm text-slate-500">Diatur oleh Admin untuk kop rapor, periode penilaian, dan penandatangan.</p>
+                <h2 class="text-lg font-bold text-slate-800">Identitas &amp; Kop Lembaga</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Diatur oleh Admin untuk kop rapor, periode penilaian, tanggal raport, dan penandatangan.</p>
               </div>
               <span id="schoolReadonlyBadge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                 Mode Baca (Hanya Admin yang dapat mengubah)
@@ -740,10 +690,28 @@
 
               <div>
                 <label for="schoolLogoInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  URL Logo Sekolah (Opsional)
+                  Logo Sekolah (URL / Google Drive atau Upload Gambar)
                 </label>
-                <input id="schoolLogoInput" type="text" placeholder="https://... atau biarkan kosong untuk logo bawaan"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none ui-smooth-transition text-sm" />
+                <div class="space-y-2">
+                  <input id="schoolLogoInput" type="text" oninput="updateSchoolLogoPreview()"
+                    placeholder="Tempel link Google Drive / URL gambar, atau pilih file di bawah"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none ui-smooth-transition text-sm" />
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label id="schoolLogoFileLabel"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold cursor-pointer ui-micro-btn">
+                      <span>📁 Pilih File Logo</span>
+                      <input id="schoolLogoFileInput" type="file" accept="image/*" onchange="handleUploadSchoolLogoFile(event)" class="hidden" />
+                    </label>
+                    <button id="schoolLogoClearBtn" type="button" onclick="clearSchoolLogo()"
+                      class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold cursor-pointer">
+                      Hapus Logo
+                    </button>
+                    <div id="schoolLogoPreviewWrap" class="ml-auto flex items-center gap-2 text-[11px] text-slate-500">
+                      <img id="schoolLogoPreviewImg" src="" alt="Pratinjau Logo" class="hidden w-9 h-9 object-contain rounded-lg border border-slate-200 bg-white p-0.5" />
+                      <span id="schoolLogoPreviewText">Menggunakan logo bawaan</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="md:col-span-2">
@@ -782,6 +750,14 @@
               </div>
 
               <div>
+                <label for="schoolTanggalRaportInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Tanggal Raport
+                </label>
+                <input id="schoolTanggalRaportInput" type="date"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none ui-smooth-transition text-sm bg-white" />
+              </div>
+
+              <div class="md:col-span-2">
                 <label for="schoolKepalaInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                   Nama Kepala RA
                 </label>
@@ -867,7 +843,7 @@
         <section id="tab-transfer-siswa" class="tab-panel hidden space-y-5 no-print">
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs ui-card-hover reveal-on-scroll">
             <div class="pb-4 mb-5 border-b border-slate-100">
-              <h2 class="text-lg font-bold text-slate-800">Upload & Unduh Data Siswa (.CSV)</h2>
+              <h2 class="text-lg font-bold text-slate-800">Upload &amp; Unduh Data Siswa (.CSV)</h2>
               <p class="text-xs sm:text-sm text-slate-500">Unduh template atau daftar siswa yang ada, lalu unggah file CSV untuk menambah data siswa secara massal.</p>
             </div>
 
@@ -917,8 +893,8 @@
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs ui-card-hover reveal-on-scroll">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
               <div>
-                <h2 class="text-lg font-bold text-slate-800">Target & Materi Muatan Lokal</h2>
-                <p class="text-xs sm:text-sm text-slate-500">Centang materi yang ditargetkan untuk kelompok/kelas, atau tambahkan kategori & materi baru secara manual.</p>
+                <h2 class="text-lg font-bold text-slate-800">Target &amp; Materi Muatan Lokal</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Centang materi yang ditargetkan untuk kelompok/kelas, atau tambahkan kategori &amp; materi baru secara manual.</p>
               </div>
               <div class="w-full sm:w-64">
                 <label for="mulokKelasSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">
@@ -966,7 +942,7 @@
                       Judul Materi
                     </label>
                     <input id="manualMateriTitle" type="text" required placeholder="Contoh: Do'a Sebelum Tidur"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-emerald-500" />
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-emerald-500" />
                   </div>
                 </div>
                 <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
@@ -1043,10 +1019,10 @@
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs ui-card-hover reveal-on-scroll">
             <div class="pb-4 mb-5 border-b border-slate-100">
               <h2 class="text-lg font-bold text-slate-800">Pengaturan Akun &amp; Kelompok Wali Kelas</h2>
-              <p class="text-xs sm:text-sm text-slate-500">Admin dapat menambah atau memperbarui kelompok/kelas dan akun wali kelas, serta mereset data demo.</p>
+              <p class="text-xs sm:text-sm text-slate-500">Admin dapat menambah, mengubah, atau menghapus kelompok/kelas dan akun wali kelas, serta mereset data.</p>
             </div>
 
-            <!-- Info Akun Aktif (Tampil untuk Admin maupun Wali Kelas) -->
+            <!-- Info Akun Aktif -->
             <div id="currentAccountSummaryBox" class="mb-6 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Profil Akun Sedang Login</p>
@@ -1096,28 +1072,11 @@
                       <th class="py-3 px-4">Wali Kelas</th>
                       <th class="py-3 px-4">Username</th>
                       <th class="py-3 px-4">Password</th>
-                      <th class="py-3 px-4 w-44">Aksi</th>
+                      <th class="py-3 px-4 text-right">Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="adminClassTableBody" class="divide-y divide-slate-100"></tbody>
                 </table>
-              </div>
-
-              <!-- Kotak Konfirmasi Hapus Kelompok & Akun Wali Kelas -->
-              <div id="deleteClassConfirmBox" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-3">
-                <p id="deleteClassConfirmText" class="text-xs sm:text-sm font-semibold text-rose-800">
-                  Yakin ingin menghapus kelompok dan akun wali kelas ini?
-                </p>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="confirmDeleteClassAndWali()"
-                    class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
-                    Ya, Hapus
-                  </button>
-                  <button type="button" onclick="cancelDeleteClassAndWali()"
-                    class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">
-                    Batal
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -1196,7 +1155,7 @@
 
   <!-- ==================== FIREBASE CLOUD SYNC MODULE ==================== -->
   <script type="module">
-    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getAuth,
       signInAnonymously,
@@ -1240,7 +1199,6 @@
     let auth = null;
     let db = null;
     let currentCloudUser = null;
-    let isFirestoreConnected = false;
     let isRemoteUpdating = false;
     let unsubscribeWorkspace = null;
 
@@ -1254,13 +1212,9 @@
         const savedRaw = sessionStorage.getItem(CUSTOM_FB_CONFIG_KEY);
         if (savedRaw) {
           const parsed = JSON.parse(savedRaw);
-          if (parsed && parsed.apiKey) {
-            return parsed;
-          }
+          if (parsed && parsed.apiKey) return parsed;
         }
-      } catch (e) {
-        // Abaikan jika JSON sesi tidak valid
-      }
+      } catch (e) {}
       return null;
     }
 
@@ -1271,7 +1225,6 @@
       try {
         return JSON.parse(trimmed);
       } catch (e) {
-        // Coba konversi format objek JS seperti { apiKey: "...", projectId: "..." }
         const withoutAssign = trimmed
           .replace(/^const\s+firebaseConfig\s*=\s*/i, "")
           .replace(/;\s*$/, "");
@@ -1300,7 +1253,7 @@
         customCategories: Array.isArray(s.customCategories) ? s.customCategories : [],
         customMateri: Array.isArray(s.customMateri) ? s.customMateri : [],
         updatedAt: Date.now(),
-        updatedBy: currentCloudUser ? currentCloudUser.uid : "public_client"
+        updatedBy: currentCloudUser ? currentCloudUser.uid : "client"
       };
     }
 
@@ -1345,6 +1298,9 @@
           customMateri: Array.isArray(rawData.customMateri) ? rawData.customMateri : [],
           activeTab: currentTab
         };
+        if (typeof window.setAppStateRef === "function") {
+          window.setAppStateRef(window.appState);
+        }
 
         if (typeof window.updateHeaderInfo === "function") {
           window.updateHeaderInfo();
@@ -1377,12 +1333,9 @@
         } else {
           await setDoc(docRef, payload);
         }
-        isFirestoreConnected = true;
         updateCloudBadge("online", "Cloud Aktif");
       } catch (err) {
-        isFirestoreConnected = false;
         updateCloudBadge("offline", "Mode Lokal");
-        console.warn("Firestore write gagal (periksa Security Rules / Auth):", err?.message || err);
       }
     }
 
@@ -1407,24 +1360,19 @@
           });
 
           if (foundDoc) {
-            isFirestoreConnected = true;
             applyCloudSnapshotData(foundDoc);
             updateCloudBadge("online", "Cloud Aktif");
           } else if (docRef) {
             try {
               await setDoc(docRef, serializeStateForCloud());
-              isFirestoreConnected = true;
               updateCloudBadge("online", "Cloud Aktif");
             } catch (e) {
-              isFirestoreConnected = false;
               updateCloudBadge("offline", "Mode Lokal");
             }
           }
         },
-        (err) => {
-          isFirestoreConnected = false;
+        () => {
           updateCloudBadge("offline", "Mode Lokal");
-          console.warn("Firestore listener gagal (periksa Security Rules / Auth):", err?.message || err);
         }
       );
     }
@@ -1437,25 +1385,23 @@
       try {
         const parsed = parseFirebaseConfigInput(rawInput);
         if (!parsed || !parsed.apiKey || !parsed.projectId) {
-          if (typeof window.showAppToast === "function") {
-            window.showAppToast("Konfigurasi Firebase harus memiliki minimal apiKey dan projectId.");
+          if (typeof window.showToast === "function") {
+            window.showToast("Konfigurasi Firebase harus memiliki minimal apiKey dan projectId.");
           }
           return false;
         }
         firebaseConfig = parsed;
         try {
           sessionStorage.setItem(CUSTOM_FB_CONFIG_KEY, JSON.stringify(parsed));
-        } catch (e) {
-          // Abaikan jika storage terbatas
-        }
+        } catch (e) {}
         initFirebaseConnection();
-        if (typeof window.showAppToast === "function") {
-          window.showAppToast("Konfigurasi Firebase diterapkan. Menghubungkan...");
+        if (typeof window.showToast === "function") {
+          window.showToast("Konfigurasi Firebase diterapkan. Menghubungkan...");
         }
         return true;
       } catch (err) {
-        if (typeof window.showAppToast === "function") {
-          window.showAppToast("Format konfigurasi Firebase tidak valid.");
+        if (typeof window.showToast === "function") {
+          window.showToast("Format konfigurasi Firebase tidak valid.");
         }
         return false;
       }
@@ -1464,26 +1410,24 @@
     window.disconnectFirebaseConfig = function () {
       firebaseConfig = null;
       currentCloudUser = null;
-      isFirestoreConnected = false;
       if (typeof unsubscribeWorkspace === "function") {
         unsubscribeWorkspace();
         unsubscribeWorkspace = null;
       }
       try {
         sessionStorage.removeItem(CUSTOM_FB_CONFIG_KEY);
-      } catch (e) {
-        // Abaikan
-      }
+      } catch (e) {}
       updateCloudBadge("offline", "Mode Lokal");
-      if (typeof window.showAppToast === "function") {
-        window.showAppToast("Koneksi Firebase diputus. Menggunakan penyimpanan lokal.");
+      if (typeof window.showToast === "function") {
+        window.showToast("Koneksi Firebase diputus. Menggunakan penyimpanan lokal.");
       }
     };
 
     window.getFirebaseConfigStatus = function () {
       const cfg = resolveFirebaseConfig();
+      const badgeText = document.getElementById("cloudSyncText")?.textContent || "";
       return {
-        connected: Boolean(cfg && cfg.apiKey && (isFirestoreConnected || currentCloudUser)),
+        connected: Boolean(cfg && cfg.apiKey && (currentCloudUser || badgeText === "Cloud Aktif")),
         hasConfig: Boolean(cfg && cfg.apiKey),
         projectId: cfg?.projectId || "",
         rawJson: cfg ? JSON.stringify(cfg, null, 2) : ""
@@ -1495,9 +1439,7 @@
       const dot = document.getElementById("cloudSyncDot");
       const text = document.getElementById("cloudSyncText");
 
-      if (text) {
-        text.textContent = label;
-      }
+      if (text) text.textContent = label;
 
       if (badge && dot) {
         if (status === "online") {
@@ -1542,26 +1484,21 @@
     async function initFirebaseConnection() {
       const activeConfig = resolveFirebaseConfig();
       if (!activeConfig || !activeConfig.apiKey) {
-        isFirestoreConnected = false;
         updateCloudBadge("offline", "Mode Lokal");
         return;
       }
 
       try {
         updateCloudBadge("syncing", "Menghubungkan...");
-        const existingApps = getApps();
-        const app = existingApps.length
-          ? (existingApps.find((a) => a.options?.projectId === activeConfig.projectId) || initializeApp(activeConfig, `raport-${Date.now()}`))
-          : initializeApp(activeConfig);
-
+        const appName = `raport-mulok-${activeConfig.projectId}`;
+        const existingApp = getApps().find((a) => a.name === appName);
+        const app = existingApp || initializeApp(activeConfig, appName);
         auth = getAuth(app);
         db = getFirestore(app);
 
         onAuthStateChanged(auth, (user) => {
           currentCloudUser = user || null;
-          if (currentCloudUser) {
-            subscribeWorkspaceListener();
-          }
+          subscribeWorkspaceListener();
         });
 
         try {
@@ -1571,11 +1508,10 @@
             await signInAnonymously(auth);
           }
         } catch (authErr) {
-          // Tetap coba hubungkan Firestore (mendukung Rules publik tanpa Anonymous Auth)
+          // Tetap lanjut mencoba akses Firestore langsung jika Anonymous Auth belum diaktifkan
           subscribeWorkspaceListener();
         }
       } catch (err) {
-        isFirestoreConnected = false;
         updateCloudBadge("offline", "Mode Lokal");
       }
     }
@@ -1674,6 +1610,7 @@
           tahunAjaran: "2025/2026",
           semester: "1",
           kota: "Jepara",
+          tanggalRaport: "2026-12-19",
           kepalaSekolah: "Hj. Siti Aminah, S.Pd.I"
         },
         users: [
@@ -1713,14 +1650,11 @@
         if (!raw) return createInitialState();
         const parsed = JSON.parse(raw);
         const fallback = createInitialState();
-        const mergedUsers = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : fallback.users;
-        const hasAdmin = mergedUsers.some((u) => u.role === "admin" || u.username === "admin");
-        const finalUsers = hasAdmin ? mergedUsers : [...fallback.users, ...mergedUsers];
-        return {
+        const merged = {
           ...fallback,
           ...parsed,
           school: { ...fallback.school, ...(parsed.school || {}) },
-          users: finalUsers,
+          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : fallback.users,
           classes: Array.isArray(parsed.classes) && parsed.classes.length ? parsed.classes : fallback.classes,
           students: Array.isArray(parsed.students) ? parsed.students : fallback.students,
           targets: parsed.targets && typeof parsed.targets === "object" ? parsed.targets : fallback.targets,
@@ -1729,6 +1663,10 @@
           customMateri: Array.isArray(parsed.customMateri) ? parsed.customMateri : [],
           activeTab: parsed.activeTab || "dashboard"
         };
+        if (!merged.users.some((u) => u.username === "admin")) {
+          merged.users.unshift(fallback.users[0]);
+        }
+        return merged;
       } catch (err) {
         return createInitialState();
       }
@@ -1737,6 +1675,7 @@
     function saveAppState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        window.appState = appState;
         if (typeof window.syncStateToFirebase === "function") {
           window.syncStateToFirebase(false);
         }
@@ -1747,7 +1686,13 @@
 
     let appState = loadAppState();
     let currentUserId = sessionStorage.getItem(SESSION_KEY) || null;
+    let editingClassId = null;
+    let deletingClassId = null;
+
     window.appState = appState;
+    window.setAppStateRef = function (newState) {
+      appState = newState;
+    };
     window.createInitialState = createInitialState;
 
     function escapeHtml(str) {
@@ -1757,6 +1702,37 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function normalizeLogoUrl(rawUrl) {
+      const url = String(rawUrl || "").trim();
+      if (!url) return "";
+
+      // Konversi otomatis link berbagi Google Drive menjadi direct image URL
+      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+      }
+      const openIdMatch = url.match(/drive\.google\.com\/(?:open|uc)\?.*[?&]id=([a-zA-Z0-9_-]+)/);
+      if (openIdMatch && openIdMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${openIdMatch[1]}`;
+      }
+      return url;
+    }
+
+    function formatIndonesianDate(isoStr) {
+      if (!isoStr) return "......................";
+      const parts = String(isoStr).split("-");
+      if (parts.length !== 3) return isoStr;
+      const months = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const day = parseInt(parts[2], 10);
+      const monthName = months[parseInt(parts[1], 10) - 1] || "";
+      const year = parts[0];
+      if (!day || !monthName) return isoStr;
+      return `${day} ${monthName} ${year}`;
     }
 
     function normalizeScoreCode(val) {
@@ -1776,11 +1752,13 @@
         toast.classList.add("hidden");
       }, 2800);
     }
+    window.showToast = showToast;
 
     function getCurrentUser() {
       if (!currentUserId) return null;
       return appState.users.find((u) => u.id === currentUserId) || null;
     }
+    window.getCurrentUser = getCurrentUser;
 
     function getAccessibleClasses() {
       const user = getCurrentUser();
@@ -1833,9 +1811,7 @@
         return;
       }
 
-      if (el._counterRafId) {
-        cancelAnimationFrame(el._counterRafId);
-      }
+      if (el._counterRafId) cancelAnimationFrame(el._counterRafId);
 
       const startTime = performance.now();
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
@@ -1882,10 +1858,7 @@
               }
             });
           },
-          {
-            threshold: 0.08,
-            rootMargin: "0px 0px -24px 0px"
-          }
+          { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
         );
       }
 
@@ -1929,15 +1902,6 @@
     }
 
     // ==================== AUTENTIKASI & NAVIGASI ====================
-    function fillDemoLogin(username, password) {
-      const userEl = document.getElementById("loginUsername");
-      const passEl = document.getElementById("loginPassword");
-      const errEl = document.getElementById("loginError");
-      if (userEl) userEl.value = username;
-      if (passEl) passEl.value = password;
-      if (errEl) errEl.classList.add("hidden");
-    }
-
     function toggleLoginPasswordVisibility() {
       const input = document.getElementById("loginPassword");
       if (!input) return;
@@ -1945,40 +1909,27 @@
     }
 
     function showLoginHelp() {
-      showToast("Akun bawaan: admin / 123, walia1 / 123, atau walib1 / 123.");
+      showToast("Hubungi Admin RA untuk pembuatan atau reset akun Wali Kelas.");
     }
 
     function handleLogin(event) {
-      if (event && typeof event.preventDefault === "function") {
-        event.preventDefault();
-      }
+      if (event) event.preventDefault();
       const username = (document.getElementById("loginUsername")?.value || "").trim().toLowerCase();
       const password = (document.getElementById("loginPassword")?.value || "").trim();
       const errEl = document.getElementById("loginError");
 
-      if (!Array.isArray(appState.users) || !appState.users.length) {
-        appState.users = createInitialState().users;
-      }
-
       const found = appState.users.find(
-        (u) => String(u.username || "").trim().toLowerCase() === username && String(u.password || "").trim() === password
+        (u) => u.username.toLowerCase() === username && u.password === password
       );
 
       if (!found) {
-        if (errEl) {
-          errEl.textContent = "Username atau password tidak sesuai (contoh: admin / 123).";
-          errEl.classList.remove("hidden");
-        }
+        if (errEl) errEl.classList.remove("hidden");
         return;
       }
 
       if (errEl) errEl.classList.add("hidden");
       currentUserId = found.id;
-      try {
-        sessionStorage.setItem(SESSION_KEY, found.id);
-      } catch (e) {
-        // Abaikan jika sessionStorage dibatasi
-      }
+      sessionStorage.setItem(SESSION_KEY, found.id);
       initializeWorkspace();
       showToast(`Selamat datang, ${found.name}`);
     }
@@ -2038,6 +1989,7 @@
         periodeEl.textContent = `TP ${appState.school.tahunAjaran} • Semester ${appState.school.semester}`;
       }
     }
+    window.updateHeaderInfo = updateHeaderInfo;
 
     function switchTab(tabId) {
       const validTabs = ["dashboard", "sekolah", "siswa", "transfer-siswa", "mulok", "input-raport", "cetak-raport", "setting"];
@@ -2079,6 +2031,7 @@
 
       animateTabPanelEntrance(targetTab);
     }
+    window.switchTab = switchTab;
 
     // ==================== RENDER DASHBOARD ====================
     function renderDashboardTab() {
@@ -2224,6 +2177,79 @@
     }
 
     // ==================== MENU SEKOLAH ====================
+    function updateSchoolLogoPreview() {
+      const raw = document.getElementById("schoolLogoInput")?.value || "";
+      const resolved = normalizeLogoUrl(raw);
+      const imgEl = document.getElementById("schoolLogoPreviewImg");
+      const textEl = document.getElementById("schoolLogoPreviewText");
+      if (!imgEl || !textEl) return;
+
+      if (resolved) {
+        imgEl.src = resolved;
+        imgEl.classList.remove("hidden");
+        textEl.textContent = "Pratinjau logo aktif";
+        imgEl.onerror = function () {
+          imgEl.classList.add("hidden");
+          textEl.textContent = "Gambar gagal dimuat (gunakan upload file)";
+        };
+      } else {
+        imgEl.src = "";
+        imgEl.classList.add("hidden");
+        textEl.textContent = "Menggunakan logo bawaan";
+      }
+    }
+
+    function handleUploadSchoolLogoFile(event) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "admin") {
+        showToast("Hanya Admin yang dapat mengubah logo sekolah.");
+        return;
+      }
+      const file = event.target?.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 240;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL("image/png", 0.9);
+          const inputEl = document.getElementById("schoolLogoInput");
+          if (inputEl) {
+            inputEl.value = compressedDataUrl;
+            updateSchoolLogoPreview();
+            showToast("File logo siap disimpan. Klik Simpan Identitas Sekolah.");
+          }
+        };
+        img.src = String(e.target?.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSchoolLogo() {
+      const inputEl = document.getElementById("schoolLogoInput");
+      const fileEl = document.getElementById("schoolLogoFileInput");
+      if (inputEl) inputEl.value = "";
+      if (fileEl) fileEl.value = "";
+      updateSchoolLogoPreview();
+    }
+
     function renderSchoolTab() {
       const user = getCurrentUser();
       const isAdmin = user && user.role === "admin";
@@ -2239,17 +2265,27 @@
       document.getElementById("schoolTahunInput").value = s.tahunAjaran || "";
       document.getElementById("schoolSemesterInput").value = s.semester || "1";
       document.getElementById("schoolKotaInput").value = s.kota || "";
+      document.getElementById("schoolTanggalRaportInput").value = s.tanggalRaport || "";
       document.getElementById("schoolKepalaInput").value = s.kepalaSekolah || "";
 
       const fields = [
         "schoolNameInput", "schoolNsmInput", "schoolNpsnInput", "schoolEmailInput",
         "schoolPhoneInput", "schoolLogoInput", "schoolAddressInput", "schoolTahunInput",
-        "schoolSemesterInput", "schoolKotaInput", "schoolKepalaInput"
+        "schoolSemesterInput", "schoolKotaInput", "schoolTanggalRaportInput", "schoolKepalaInput"
       ];
       fields.forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.disabled = !isAdmin;
       });
+
+      const fileInputEl = document.getElementById("schoolLogoFileInput");
+      const fileLabelEl = document.getElementById("schoolLogoFileLabel");
+      const clearBtnEl = document.getElementById("schoolLogoClearBtn");
+      if (fileInputEl) fileInputEl.disabled = !isAdmin;
+      if (fileLabelEl) fileLabelEl.classList.toggle("hidden", !isAdmin);
+      if (clearBtnEl) clearBtnEl.classList.toggle("hidden", !isAdmin);
+
+      updateSchoolLogoPreview();
 
       document.getElementById("schoolReadonlyBadge")?.classList.toggle("hidden", isAdmin);
       document.getElementById("schoolSaveBtnWrap")?.classList.toggle("hidden", !isAdmin);
@@ -2265,6 +2301,9 @@
         return;
       }
 
+      const normalizedLogo = normalizeLogoUrl(document.getElementById("schoolLogoInput").value);
+      document.getElementById("schoolLogoInput").value = normalizedLogo;
+
       appState.school = {
         ...appState.school,
         name: document.getElementById("schoolNameInput").value.trim(),
@@ -2272,17 +2311,19 @@
         npsn: document.getElementById("schoolNpsnInput").value.trim(),
         email: document.getElementById("schoolEmailInput").value.trim(),
         phone: document.getElementById("schoolPhoneInput").value.trim(),
-        logoUrl: document.getElementById("schoolLogoInput").value.trim(),
+        logoUrl: normalizedLogo,
         address: document.getElementById("schoolAddressInput").value.trim(),
         tahunAjaran: document.getElementById("schoolTahunInput").value.trim(),
         semester: document.getElementById("schoolSemesterInput").value,
         kota: document.getElementById("schoolKotaInput").value.trim(),
+        tanggalRaport: document.getElementById("schoolTanggalRaportInput").value,
         kepalaSekolah: document.getElementById("schoolKepalaInput").value.trim()
       };
 
       saveAppState();
       updateHeaderInfo();
-      showToast("Identitas sekolah berhasil disimpan.");
+      updateSchoolLogoPreview();
+      showToast("Identitas sekolah & tanggal raport berhasil disimpan.");
     }
 
     // ==================== MENU DATA SISWA & TRANSFER CSV ====================
@@ -2589,11 +2630,8 @@
     function toggleTargetMateri(classId, materiId, isChecked) {
       if (!appState.targets) appState.targets = {};
       const current = new Set(appState.targets[classId] || []);
-      if (isChecked) {
-        current.add(materiId);
-      } else {
-        current.delete(materiId);
-      }
+      if (isChecked) current.add(materiId);
+      else current.delete(materiId);
       appState.targets[classId] = Array.from(current);
       saveAppState();
       showToast(isChecked ? "Materi ditambahkan ke target kelompok." : "Materi dihapus dari target kelompok.");
@@ -2647,11 +2685,7 @@
 
       const newId = `m-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
       if (!Array.isArray(appState.customMateri)) appState.customMateri = [];
-      appState.customMateri.push({
-        id: newId,
-        category,
-        title
-      });
+      appState.customMateri.push({ id: newId, category, title });
 
       if (setTargetCheck?.checked && activeClassId) {
         if (!appState.targets) appState.targets = {};
@@ -2807,7 +2841,7 @@
       appState.scores[studentId][materiId] = normalizeScoreCode(code);
       saveAppState();
       renderInputRaportForm();
-      showToast(`Nilai ${materiId ? code : ""} tersimpan.`);
+      showToast(`Nilai ${code} tersimpan.`);
     }
 
     // ==================== MENU CETAK RAPORT ====================
@@ -2868,6 +2902,7 @@
       const categories = getAllCategories();
       const studentScores = appState.scores?.[student.id] || {};
       const semLabel = s.semester === "2" ? "Semester 2" : "Semester 1";
+      const formattedTanggalRaport = formatIndonesianDate(s.tanggalRaport);
 
       const defaultLogoSvg = `
         <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2878,8 +2913,9 @@
         </svg>
       `;
 
-      const logoMarkup = s.logoUrl
-        ? `<img src="${escapeHtml(s.logoUrl)}" alt="Logo Sekolah" class="w-16 h-16 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none">${defaultLogoSvg}</div>`
+      const resolvedLogoUrl = normalizeLogoUrl(s.logoUrl);
+      const logoMarkup = resolvedLogoUrl
+        ? `<img src="${escapeHtml(resolvedLogoUrl)}" alt="Logo Sekolah" class="w-16 h-16 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none">${defaultLogoSvg}</div>`
         : defaultLogoSvg;
 
       const sectionsHtml = categories
@@ -2937,7 +2973,7 @@
 
       return `
         <div id="printableReportSheet" class="report-sheet bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-4xl mx-auto text-slate-900">
-          <!-- KOP RAPORT SESUAI REFERENSI -->
+          <!-- KOP RAPORT -->
           <div class="flex items-center gap-4 pb-3 border-b-4 border-slate-900 mb-4 avoid-break">
             <div class="shrink-0">
               ${logoMarkup}
@@ -2975,7 +3011,7 @@
                 <p class="font-bold underline">${escapeHtml(s.kepalaSekolah || ".................................")}</p>
               </div>
               <div class="flex flex-col items-center">
-                <p class="mb-16">${escapeHtml(s.kota || "Tempat")}, ......................<br/>Wali Kelas</p>
+                <p class="mb-16">${escapeHtml(s.kota || "Tempat")}, ${escapeHtml(formattedTanggalRaport)}<br/>Wali Kelas</p>
                 <p class="font-bold underline">${escapeHtml(cls.waliName || ".................................")}</p>
               </div>
             </div>
@@ -3044,9 +3080,6 @@
     }
 
     // ==================== MENU SETTING ====================
-    let editingClassId = null;
-    let pendingDeleteClassId = null;
-
     function renderSettingTab() {
       const user = getCurrentUser();
       const isAdmin = Boolean(user && user.role === "admin");
@@ -3094,72 +3127,64 @@
       if (isAdmin) {
         const tbody = document.getElementById("adminClassTableBody");
         if (tbody) {
-          if (!appState.classes.length) {
-            tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">Belum ada kelompok atau akun wali kelas.</td></tr>`;
-          } else {
-            tbody.innerHTML = appState.classes
-              .map((cls) => {
-                const waliUser = appState.users.find((u) => u.role === "wali_kelas" && u.classId === cls.id);
-                const isEditing = editingClassId === cls.id;
+          tbody.innerHTML = appState.classes
+            .map((cls) => {
+              const waliUser = appState.users.find((u) => u.role === "wali_kelas" && u.classId === cls.id);
+              const isEditing = editingClassId === cls.id;
+              const isDeleting = deletingClassId === cls.id;
 
-                if (isEditing) {
-                  return `
-                    <tr class="bg-emerald-50/50">
-                      <td class="py-2.5 px-3">
-                        <input id="editClassName_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(cls.name)}"
-                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
-                      </td>
-                      <td class="py-2.5 px-3">
-                        <input id="editWaliName_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(cls.waliName)}"
-                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
-                      </td>
-                      <td class="py-2.5 px-3">
-                        <input id="editWaliUsername_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(waliUser ? waliUser.username : "")}"
-                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono text-xs text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
-                      </td>
-                      <td class="py-2.5 px-3">
-                        <input id="editWaliPassword_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(waliUser ? waliUser.password : "123")}"
-                          class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono text-xs text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200" />
-                      </td>
-                      <td class="py-2.5 px-3">
-                        <div class="flex items-center gap-1.5">
-                          <button type="button" onclick="saveEditClassAndWali('${escapeHtml(cls.id)}')"
-                            class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
-                            Simpan
-                          </button>
-                          <button type="button" onclick="cancelEditClassAndWali()"
-                            class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
-                            Batal
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  `;
-                }
-
+              if (isEditing) {
                 return `
-                  <tr class="hover:bg-slate-50/80 ui-smooth-transition">
-                    <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(cls.name)}</td>
-                    <td class="py-3 px-4 text-slate-700">${escapeHtml(cls.waliName)}</td>
-                    <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.username : "-")}</td>
-                    <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.password : "-")}</td>
-                    <td class="py-3 px-4">
-                      <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="startEditClassAndWali('${escapeHtml(cls.id)}')"
-                          class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold cursor-pointer">
-                          Edit
-                        </button>
-                        <button type="button" onclick="requestDeleteClassAndWali('${escapeHtml(cls.id)}')"
-                          class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">
-                          Hapus
-                        </button>
-                      </div>
+                  <tr class="bg-emerald-50/50">
+                    <td class="py-2.5 px-3">
+                      <input id="editClassName_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(cls.name)}"
+                        class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold" />
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <input id="editWaliName_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(cls.waliName)}"
+                        class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs" />
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <input id="editWaliUser_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(waliUser ? waliUser.username : "")}"
+                        class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono text-xs" />
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <input id="editWaliPass_${escapeHtml(cls.id)}" type="text" value="${escapeHtml(waliUser ? waliUser.password : "123")}"
+                        class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono text-xs" />
+                    </td>
+                    <td class="py-2.5 px-3 text-right space-x-1 whitespace-nowrap">
+                      <button type="button" onclick="saveEditClassAndWali('${escapeHtml(cls.id)}')"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer">Simpan</button>
+                      <button type="button" onclick="cancelEditClassAndWali()"
+                        class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Batal</button>
                     </td>
                   </tr>
                 `;
-              })
-              .join("");
-          }
+              }
+
+              return `
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(cls.name)}</td>
+                  <td class="py-3 px-4 text-slate-700">${escapeHtml(cls.waliName)}</td>
+                  <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.username : "-")}</td>
+                  <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(waliUser ? waliUser.password : "-")}</td>
+                  <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                    ${isDeleting ? `
+                      <button type="button" onclick="confirmDeleteClassAndWali('${escapeHtml(cls.id)}')"
+                        class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+                      <button type="button" onclick="cancelDeleteClassAndWali()"
+                        class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Batal</button>
+                    ` : `
+                      <button type="button" onclick="startEditClassAndWali('${escapeHtml(cls.id)}')"
+                        class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold cursor-pointer">Edit</button>
+                      <button type="button" onclick="promptDeleteClassAndWali('${escapeHtml(cls.id)}')"
+                        class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">Hapus</button>
+                    `}
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
         }
       }
 
@@ -3174,7 +3199,7 @@
 
     function startEditClassAndWali(classId) {
       editingClassId = classId;
-      cancelDeleteClassAndWali();
+      deletingClassId = null;
       renderSettingTab();
     }
 
@@ -3184,41 +3209,35 @@
     }
 
     function saveEditClassAndWali(classId) {
-      const user = getCurrentUser();
-      if (!user || user.role !== "admin") {
-        showToast("Hanya Admin yang dapat mengubah data kelompok & wali kelas.");
-        return;
-      }
-
       const className = (document.getElementById(`editClassName_${classId}`)?.value || "").trim();
       const waliName = (document.getElementById(`editWaliName_${classId}`)?.value || "").trim();
-      const username = (document.getElementById(`editWaliUsername_${classId}`)?.value || "").trim().toLowerCase();
-      const password = (document.getElementById(`editWaliPassword_${classId}`)?.value || "").trim();
+      const username = (document.getElementById(`editWaliUser_${classId}`)?.value || "").trim().toLowerCase();
+      const password = (document.getElementById(`editWaliPass_${classId}`)?.value || "").trim();
 
       if (!className || !waliName || !username || !password) {
-        showToast("Semua kolom kelompok, wali kelas, username, dan password wajib diisi.");
+        showToast("Semua kolom kelompok dan akun wali kelas wajib diisi.");
         return;
       }
 
-      const existingWali = appState.users.find((u) => u.role === "wali_kelas" && u.classId === classId);
-      const duplicateUser = appState.users.find(
-        (u) => u.username.toLowerCase() === username && (!existingWali || u.id !== existingWali.id)
+      const duplicate = appState.users.some(
+        (u) => u.classId !== classId && u.username.toLowerCase() === username
       );
-      if (duplicateUser) {
+      if (duplicate) {
         showToast(`Username "${username}" sudah digunakan akun lain.`);
         return;
       }
 
-      const targetClass = appState.classes.find((c) => c.id === classId);
-      if (targetClass) {
-        targetClass.name = className;
-        targetClass.waliName = waliName;
+      const clsObj = appState.classes.find((c) => c.id === classId);
+      if (clsObj) {
+        clsObj.name = className;
+        clsObj.waliName = waliName;
       }
 
-      if (existingWali) {
-        existingWali.name = waliName;
-        existingWali.username = username;
-        existingWali.password = password;
+      const waliUser = appState.users.find((u) => u.role === "wali_kelas" && u.classId === classId);
+      if (waliUser) {
+        waliUser.name = waliName;
+        waliUser.username = username;
+        waliUser.password = password;
       } else {
         appState.users.push({
           id: `u-wali-${Date.now()}`,
@@ -3233,63 +3252,30 @@
       editingClassId = null;
       saveAppState();
       renderSettingTab();
-      showToast(`Data "${className}" & wali kelas berhasil diperbarui.`);
+      showToast(`Kelompok "${className}" & akun wali berhasil diperbarui.`);
     }
 
-    function requestDeleteClassAndWali(classId) {
-      const targetClass = appState.classes.find((c) => c.id === classId);
-      if (!targetClass) return;
-
-      pendingDeleteClassId = classId;
+    function promptDeleteClassAndWali(classId) {
+      deletingClassId = classId;
       editingClassId = null;
       renderSettingTab();
-
-      const box = document.getElementById("deleteClassConfirmBox");
-      const text = document.getElementById("deleteClassConfirmText");
-      const studentCount = appState.students.filter((s) => s.classId === classId).length;
-      if (text) {
-        text.textContent = studentCount > 0
-          ? `Yakin ingin menghapus "${targetClass.name}" beserta akun wali kelasnya? (${studentCount} siswa di kelompok ini juga akan terhapus).`
-          : `Yakin ingin menghapus "${targetClass.name}" beserta akun wali kelasnya?`;
-      }
-      if (box) box.classList.remove("hidden");
     }
 
     function cancelDeleteClassAndWali() {
-      pendingDeleteClassId = null;
-      document.getElementById("deleteClassConfirmBox")?.classList.add("hidden");
+      deletingClassId = null;
+      renderSettingTab();
     }
 
-    function confirmDeleteClassAndWali() {
-      const user = getCurrentUser();
-      if (!user || user.role !== "admin" || !pendingDeleteClassId) {
-        cancelDeleteClassAndWali();
-        return;
-      }
-
-      const classId = pendingDeleteClassId;
-      const targetClass = appState.classes.find((c) => c.id === classId);
-
+    function confirmDeleteClassAndWali(classId) {
       appState.classes = appState.classes.filter((c) => c.id !== classId);
       appState.users = appState.users.filter((u) => !(u.role === "wali_kelas" && u.classId === classId));
-
-      const removedStudentIds = new Set(
-        appState.students.filter((s) => s.classId === classId).map((s) => s.id)
-      );
-      appState.students = appState.students.filter((s) => s.classId !== classId);
-      if (appState.scores) {
-        removedStudentIds.forEach((stId) => {
-          delete appState.scores[stId];
-        });
-      }
       if (appState.targets && appState.targets[classId]) {
         delete appState.targets[classId];
       }
-
+      deletingClassId = null;
       saveAppState();
-      cancelDeleteClassAndWali();
       renderSettingTab();
-      showToast(`Kelompok "${targetClass ? targetClass.name : ""}" & akun wali kelas dihapus.`);
+      showToast("Kelompok dan akun wali kelas berhasil dihapus.");
     }
 
     function handleAddClassAndWali(event) {
@@ -3316,11 +3302,7 @@
       }
 
       const newClassId = `cls-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-      appState.classes.push({
-        id: newClassId,
-        name: className,
-        waliName
-      });
+      appState.classes.push({ id: newClassId, name: className, waliName });
 
       appState.users.push({
         id: `u-wali-${Date.now()}`,
@@ -3384,47 +3366,47 @@
       renderSettingTab();
     }
 
-    // ==================== INISIALISASI SAAT HALAMAN DIMUAT ====================
-    Object.assign(window, {
-      fillDemoLogin,
-      toggleLoginPasswordVisibility,
-      showLoginHelp,
-      handleLogin,
-      handleLogout,
-      toggleMobileSidebar,
-      switchTab,
-      saveSchoolSettings,
-      renderSiswaTab,
-      handleAddSiswa,
-      deleteSiswa,
-      downloadSiswaCsv,
-      handleUploadSiswaCsv,
-      renderMulokTab,
-      toggleTargetMateri,
-      handleAddManualCategory,
-      deleteManualCategory,
-      handleAddManualMateri,
-      deleteManualMateri,
-      onChangeInputKelas,
-      renderInputRaportForm,
-      setStudentScore,
-      onChangeCetakKelas,
-      renderReportCard,
-      printReportCard,
-      startEditClassAndWali,
-      cancelEditClassAndWali,
-      saveEditClassAndWali,
-      requestDeleteClassAndWali,
-      cancelDeleteClassAndWali,
-      confirmDeleteClassAndWali,
-      handleAddClassAndWali,
-      resetAllAppData,
-      cancelResetAllAppData,
-      confirmResetAllAppData,
-      handleConnectFirebaseFromUi,
-      handleDisconnectFirebaseFromUi
-    });
+    // Ekspos seluruh fungsi ke window
+    window.handleLogin = handleLogin;
+    window.handleLogout = handleLogout;
+    window.toggleLoginPasswordVisibility = toggleLoginPasswordVisibility;
+    window.showLoginHelp = showLoginHelp;
+    window.toggleMobileSidebar = toggleMobileSidebar;
+    window.saveSchoolSettings = saveSchoolSettings;
+    window.updateSchoolLogoPreview = updateSchoolLogoPreview;
+    window.handleUploadSchoolLogoFile = handleUploadSchoolLogoFile;
+    window.clearSchoolLogo = clearSchoolLogo;
+    window.renderSiswaTab = renderSiswaTab;
+    window.handleAddSiswa = handleAddSiswa;
+    window.deleteSiswa = deleteSiswa;
+    window.downloadSiswaCsv = downloadSiswaCsv;
+    window.handleUploadSiswaCsv = handleUploadSiswaCsv;
+    window.renderMulokTab = renderMulokTab;
+    window.toggleTargetMateri = toggleTargetMateri;
+    window.handleAddManualCategory = handleAddManualCategory;
+    window.deleteManualCategory = deleteManualCategory;
+    window.handleAddManualMateri = handleAddManualMateri;
+    window.deleteManualMateri = deleteManualMateri;
+    window.onChangeInputKelas = onChangeInputKelas;
+    window.renderInputRaportForm = renderInputRaportForm;
+    window.setStudentScore = setStudentScore;
+    window.onChangeCetakKelas = onChangeCetakKelas;
+    window.renderReportCard = renderReportCard;
+    window.printReportCard = printReportCard;
+    window.handleAddClassAndWali = handleAddClassAndWali;
+    window.startEditClassAndWali = startEditClassAndWali;
+    window.cancelEditClassAndWali = cancelEditClassAndWali;
+    window.saveEditClassAndWali = saveEditClassAndWali;
+    window.promptDeleteClassAndWali = promptDeleteClassAndWali;
+    window.cancelDeleteClassAndWali = cancelDeleteClassAndWali;
+    window.confirmDeleteClassAndWali = confirmDeleteClassAndWali;
+    window.resetAllAppData = resetAllAppData;
+    window.cancelResetAllAppData = cancelResetAllAppData;
+    window.confirmResetAllAppData = confirmResetAllAppData;
+    window.handleConnectFirebaseFromUi = handleConnectFirebaseFromUi;
+    window.handleDisconnectFirebaseFromUi = handleDisconnectFirebaseFromUi;
 
+    // ==================== INISIALISASI SAAT HALAMAN DIMUAT ====================
     window.addEventListener("DOMContentLoaded", () => {
       if (currentUserId && getCurrentUser()) {
         initializeWorkspace();

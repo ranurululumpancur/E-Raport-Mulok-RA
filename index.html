@@ -408,92 +408,103 @@
 
       <!-- Sidebar Navigasi (Sticky di desktop agar tidak ikut tergulung & tidak memotong header) -->
       <aside id="mainSidebar"
-        class="fixed lg:sticky top-0 lg:top-[61px] left-0 z-40 lg:z-20 w-72 lg:w-64 shrink-0 bg-white/95 backdrop-blur-md border-r border-emerald-100/90 p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col justify-between h-screen lg:h-[calc(100vh-61px)] overflow-y-auto no-print">
-        <div class="space-y-1.5">
+        class="fixed lg:sticky top-0 lg:top-[61px] left-0 z-40 lg:z-20 w-72 lg:w-64 shrink-0 bg-white/95 backdrop-blur-md border-r border-emerald-100/90 p-3.5 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out flex flex-col justify-between h-screen lg:h-[calc(100vh-61px)] overflow-y-auto no-print">
+        <div class="space-y-1">
           <p class="px-3 pt-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Menu Utama
           </p>
 
           <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
               </svg>
             </span>
-            <span>Dashboard</span>
+            <span class="leading-snug">Dashboard</span>
           </button>
 
           <button type="button" data-tab="sekolah" onclick="switchTab('sekolah')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
               </svg>
             </span>
-            <span>Sekolah</span>
+            <span class="leading-snug">Sekolah</span>
           </button>
 
           <button type="button" data-tab="siswa" onclick="switchTab('siswa')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </span>
-            <span>Data Siswa</span>
+            <span class="leading-snug">Data Siswa</span>
           </button>
 
           <button type="button" data-tab="transfer-siswa" onclick="switchTab('transfer-siswa')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
               </svg>
             </span>
-            <span>Upload &amp; Unduh Siswa</span>
+            <span class="leading-snug">Upload &amp; Unduh Siswa</span>
           </button>
 
           <button type="button" data-tab="mulok" onclick="switchTab('mulok')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
             </span>
-            <span>Muatan Lokal</span>
+            <span class="leading-snug">Muatan Lokal</span>
           </button>
 
           <button type="button" data-tab="input-raport" onclick="switchTab('input-raport')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
             </span>
-            <span>Input Raport</span>
+            <span class="leading-snug">Input Raport</span>
+          </button>
+
+          <button type="button" data-tab="rekap-nilai" onclick="switchTab('rekap-nilai')"
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
+            <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </span>
+            <span class="leading-snug">Rekap Nilai</span>
           </button>
 
           <button type="button" data-tab="cetak-raport" onclick="switchTab('cetak-raport')"
-            class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+            class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
             <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
               </svg>
             </span>
-            <span>Cetak Raport</span>
+            <span class="leading-snug">Cetak Raport</span>
           </button>
 
           <div class="pt-2 mt-2 border-t border-slate-100">
             <button type="button" data-tab="setting" onclick="switchTab('setting')"
-              class="nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer">
+              class="nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer">
               <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -501,7 +512,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </span>
-              <span>Setting</span>
+              <span class="leading-snug">Setting</span>
             </button>
           </div>
         </div>
@@ -1058,6 +1069,34 @@
 
             <div id="inputRaportFormContainer" class="space-y-5"></div>
           </div>
+        </section>
+
+        <!-- ==================== TAB 4B: REKAP NILAI ==================== -->
+        <section id="tab-rekap-nilai" class="tab-panel hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs no-print ui-card-hover reveal-on-scroll">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-800">Rekap Nilai Semua Siswa (Arsip Guru)</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Rekapitulasi capaian seluruh siswa per kelompok untuk arsip penilaian guru, unduh CSV, atau cetak.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <select id="rekapKelasSelect" onchange="renderRekapNilaiTab()"
+                  class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold outline-none">
+                </select>
+                <button type="button" onclick="downloadRekapCsv()"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs ui-micro-btn cursor-pointer">
+                  <span>⬇️ Unduh CSV</span>
+                </button>
+                <button type="button" onclick="printRekapNilai()"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold shadow-xs ui-micro-btn cursor-pointer">
+                  <span>🖨️ Cetak Arsip</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="rekapNilaiContainer" class="print-only-container"></div>
         </section>
 
         <!-- ==================== TAB 5: CETAK RAPORT ==================== -->
@@ -2070,7 +2109,7 @@
     window.updateHeaderInfo = updateHeaderInfo;
 
     function switchTab(tabId) {
-      const validTabs = ["dashboard", "sekolah", "siswa", "transfer-siswa", "mulok", "input-raport", "cetak-raport", "setting"];
+      const validTabs = ["dashboard", "sekolah", "siswa", "transfer-siswa", "mulok", "input-raport", "rekap-nilai", "cetak-raport", "setting"];
       const targetTab = validTabs.includes(tabId) ? tabId : "dashboard";
 
       appState.activeTab = targetTab;
@@ -2090,8 +2129,8 @@
       document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
         const isActive = btn.dataset.tab === targetTab;
         btn.className = isActive
-          ? "nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left cursor-pointer bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs"
-          : "nav-tab-btn ui-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left cursor-pointer text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent";
+          ? "nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-bold text-left cursor-pointer bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs"
+          : "nav-tab-btn ui-nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold text-left cursor-pointer text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent";
       });
 
       try {
@@ -2101,6 +2140,7 @@
         if (targetTab === "transfer-siswa") renderTransferSiswaTab();
         if (targetTab === "mulok") renderMulokTab();
         if (targetTab === "input-raport") renderInputRaportTab();
+        if (targetTab === "rekap-nilai") renderRekapNilaiTab();
         if (targetTab === "cetak-raport") renderCetakRaportTab();
         if (targetTab === "setting") renderSettingTab();
       } catch (err) {
@@ -3002,12 +3042,9 @@
           if (!items.length) return "";
           return `
             <div class="mb-5 avoid-break">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white tracking-wide">
+              <div class="mb-2">
+                <span class="text-sm font-black text-slate-900 tracking-tight">
                   ${escapeHtml(cat.label)}
-                </span>
-                <span class="text-[11px] font-semibold text-slate-600">
-                  BT: Belum Tercapai &nbsp;|&nbsp; MB: Mulai Berkembang &nbsp;|&nbsp; BSH: Berkembang Sesuai Harapan &nbsp;|&nbsp; SAB: Sangat Berkembang
                 </span>
               </div>
 
@@ -3049,6 +3086,14 @@
         })
         .join("");
 
+      const legendHtml = targetedMateri.length
+        ? `
+          <div class="mt-3 mb-2 text-left text-[11px] font-semibold text-slate-600 avoid-break">
+            BT: Belum Tercapai &nbsp;|&nbsp; MB: Mulai Berkembang &nbsp;|&nbsp; BSH: Berkembang Sesuai Harapan &nbsp;|&nbsp; SAB: Sangat Berkembang
+          </div>
+        `
+        : "";
+
       return `
         <div id="printableReportSheet" class="report-sheet bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-4xl mx-auto text-slate-900">
           <!-- KOP RAPORT -->
@@ -3080,6 +3125,9 @@
 
           <!-- DAFTAR CAPAIAN PER KATEGORI -->
           ${sectionsHtml || `<div class="p-6 text-center text-sm text-slate-500 border border-dashed border-slate-300 rounded-xl">Belum ada materi target yang dipilih untuk kelompok ini.</div>`}
+
+          <!-- KETERANGAN PREDIKAT DI BAWAH KOLOM NILAI -->
+          ${legendHtml}
 
           <!-- TANDA TANGAN DI TENGAH -->
           <div class="mt-8 pt-4 avoid-break">
@@ -3132,13 +3180,16 @@
           <html lang="id">
           <head>
             <meta charset="UTF-8" />
-            <title>Raport Muatan Lokal - ${escapeHtml(student.name)}</title>
+            <title>&nbsp;</title>
             <script src="https://cdn.tailwindcss.com"><\/script>
             <style>
               body { font-family: 'Inter', sans-serif; background: #ffffff; padding: 12px; }
               @page {
                 size: A4 portrait;
-                margin: 12mm 12mm 15mm 12mm;
+                margin: 10mm 12mm 15mm 12mm;
+                @top-left { content: none; }
+                @top-center { content: none; }
+                @top-right { content: none; }
                 @bottom-left {
                   content: "${footerLeftText}";
                   font-family: 'Inter', sans-serif;
@@ -3160,6 +3211,232 @@
           </head>
           <body>
             ${sheetHtml}
+            <script>
+              window.addEventListener("load", function () {
+                setTimeout(function () {
+                  window.print();
+                }, 250);
+              });
+            <\/script>
+          </body>
+          </html>
+        `);
+        printWin.document.close();
+      } else {
+        window.print();
+      }
+    }
+
+    // ==================== MENU REKAP NILAI SEMUA SISWA ====================
+    function renderRekapNilaiTab() {
+      const classes = getAccessibleClasses();
+      const select = document.getElementById("rekapKelasSelect");
+      if (!select) return;
+
+      const prevVal = select.value;
+      select.innerHTML =
+        `<option value="ALL">Semua Kelompok (${classes.length})</option>` +
+        classes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+
+      if (prevVal && (prevVal === "ALL" || classes.some((c) => c.id === prevVal))) {
+        select.value = prevVal;
+      } else {
+        select.value = "ALL";
+      }
+
+      const container = document.getElementById("rekapNilaiContainer");
+      if (!container) return;
+
+      const selectedVal = select.value;
+      const targetClasses = selectedVal === "ALL" ? classes : classes.filter((c) => c.id === selectedVal);
+      const s = appState.school || {};
+      const semLabel = s.semester === "2" ? "Semester 2 (Genap)" : "Semester 1 (Ganjil)";
+      const allMateri = getAllMateri();
+
+      if (!targetClasses.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">Belum ada data kelompok.</div>`;
+        return;
+      }
+
+      container.innerHTML = targetClasses
+        .map((cls) => {
+          const students = getAccessibleStudents(cls.id);
+          const targetIds = Array.isArray(appState.targets?.[cls.id]) ? appState.targets[cls.id] : [];
+          const targetedMateri = allMateri.filter((m) => targetIds.includes(m.id));
+
+          const rowsHtml = students.length
+            ? students
+                .map((st, idx) => {
+                  const stScores = appState.scores?.[st.id] || {};
+                  const counts = { BT: 0, MB: 0, BSH: 0, SAB: 0 };
+                  let assessedCount = 0;
+
+                  const detailParts = targetedMateri.map((mat) => {
+                    const code = normalizeScoreCode(stScores[mat.id]);
+                    if (code) {
+                      counts[code] = (counts[code] || 0) + 1;
+                      assessedCount++;
+                    }
+                    return `${mat.title}: <strong>${code || "-"}</strong>`;
+                  });
+
+                  const totalTarget = targetedMateri.length;
+                  const pctComplete = totalTarget > 0 ? Math.round((assessedCount / totalTarget) * 100) : 0;
+
+                  return `
+                    <tr class="hover:bg-slate-50/70 align-top">
+                      <td class="border border-slate-300 px-3 py-2 text-center text-slate-600">${idx + 1}</td>
+                      <td class="border border-slate-300 px-3 py-2 font-mono text-xs text-slate-600">${escapeHtml(st.nis || "-")}</td>
+                      <td class="border border-slate-300 px-3 py-2 font-bold text-slate-800">${escapeHtml(st.name)}</td>
+                      <td class="border border-slate-300 px-2 py-2 text-center font-bold text-rose-700 bg-rose-50/40">${counts.BT}</td>
+                      <td class="border border-slate-300 px-2 py-2 text-center font-bold text-amber-700 bg-amber-50/40">${counts.MB}</td>
+                      <td class="border border-slate-300 px-2 py-2 text-center font-bold text-sky-700 bg-sky-50/40">${counts.BSH}</td>
+                      <td class="border border-slate-300 px-2 py-2 text-center font-bold text-emerald-700 bg-emerald-50/40">${counts.SAB}</td>
+                      <td class="border border-slate-300 px-3 py-2 text-center font-bold text-slate-800">${assessedCount}/${totalTarget} (${pctComplete}%)</td>
+                      <td class="border border-slate-300 px-3 py-2 text-xs text-slate-700 leading-relaxed">
+                        ${detailParts.length ? detailParts.join(" &bull; ") : '<span class="text-slate-400 italic">Belum ada target materi</span>'}
+                      </td>
+                    </tr>
+                  `;
+                })
+                .join("")
+            : `<tr><td colspan="9" class="border border-slate-300 px-4 py-6 text-center text-sm text-slate-500">Belum ada siswa pada kelompok ini.</td></tr>`;
+
+          return `
+            <div class="report-sheet bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-5 avoid-break">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+                <div>
+                  <span class="text-base font-black text-slate-900">${escapeHtml(cls.name)}</span>
+                  <p class="text-xs text-slate-600 mt-0.5">
+                    Wali Kelas: <strong>${escapeHtml(cls.waliName || "-")}</strong> &bull;
+                    ${escapeHtml(s.name || "")} &bull; TP ${escapeHtml(s.tahunAjaran || "-")} (${escapeHtml(semLabel)})
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-slate-700">${students.length} Siswa &bull; ${targetedMateri.length} Target Materi</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-xs border border-slate-300">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-800">
+                      <th class="border border-slate-300 px-2.5 py-2 w-10 text-center">No</th>
+                      <th class="border border-slate-300 px-2.5 py-2 w-20 text-left">NIS</th>
+                      <th class="border border-slate-300 px-3 py-2 w-44 text-left">Nama Siswa</th>
+                      <th class="border border-slate-300 px-2 py-2 w-12 text-center bg-rose-50">BT</th>
+                      <th class="border border-slate-300 px-2 py-2 w-12 text-center bg-amber-50">MB</th>
+                      <th class="border border-slate-300 px-2 py-2 w-12 text-center bg-sky-50">BSH</th>
+                      <th class="border border-slate-300 px-2 py-2 w-12 text-center bg-emerald-50">SAB</th>
+                      <th class="border border-slate-300 px-2.5 py-2 w-28 text-center">Terisi</th>
+                      <th class="border border-slate-300 px-3 py-2 text-left">Rincian Capaian Materi Target</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      initScrollReveal(document.getElementById("tab-rekap-nilai"));
+    }
+
+    function downloadRekapCsv() {
+      const classes = getAccessibleClasses();
+      const selectedVal = document.getElementById("rekapKelasSelect")?.value || "ALL";
+      const targetClasses = selectedVal === "ALL" ? classes : classes.filter((c) => c.id === selectedVal);
+      const allMateri = getAllMateri();
+
+      const header = ["kelompok", "wali_kelas", "nis", "nama_siswa", "BT", "MB", "BSH", "SAB", "terisi", "total_target", "rincian_capaian"];
+      const lines = [header.join(",")];
+
+      targetClasses.forEach((cls) => {
+        const students = getAccessibleStudents(cls.id);
+        const targetIds = Array.isArray(appState.targets?.[cls.id]) ? appState.targets[cls.id] : [];
+        const targetedMateri = allMateri.filter((m) => targetIds.includes(m.id));
+
+        students.forEach((st) => {
+          const stScores = appState.scores?.[st.id] || {};
+          const counts = { BT: 0, MB: 0, BSH: 0, SAB: 0 };
+          let assessed = 0;
+
+          const detailArr = targetedMateri.map((mat) => {
+            const code = normalizeScoreCode(stScores[mat.id]);
+            if (code) {
+              counts[code] = (counts[code] || 0) + 1;
+              assessed++;
+            }
+            return `${mat.title}: ${code || "-"}`;
+          });
+
+          const row = [
+            cls.name,
+            cls.waliName,
+            st.nis || "",
+            st.name,
+            counts.BT,
+            counts.MB,
+            counts.BSH,
+            counts.SAB,
+            assessed,
+            targetedMateri.length,
+            detailArr.join(" | ")
+          ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`);
+
+          lines.push(row.join(","));
+        });
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rekap-nilai-semua-siswa.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Rekap nilai CSV berhasil diunduh.");
+    }
+
+    function printRekapNilai() {
+      renderRekapNilaiTab();
+      const container = document.getElementById("rekapNilaiContainer");
+      const contentHtml = container ? container.innerHTML : "";
+      if (!contentHtml.trim()) {
+        showToast("Tidak ada data rekap untuk dicetak.");
+        return;
+      }
+
+      const printWin = window.open("", "_blank", "width=1024,height=768");
+      if (printWin) {
+        printWin.document.open();
+        printWin.document.write(`
+          <!DOCTYPE html>
+          <html lang="id">
+          <head>
+            <meta charset="UTF-8" />
+            <title>&nbsp;</title>
+            <script src="https://cdn.tailwindcss.com"><\/script>
+            <style>
+              body { font-family: 'Inter', sans-serif; background: #ffffff; padding: 12px; }
+              @page {
+                size: A4 landscape;
+                margin: 10mm 12mm 14mm 12mm;
+                @top-left { content: none; }
+                @top-center { content: none; }
+                @top-right { content: none; }
+              }
+              @media print {
+                body { padding: 0; margin: 0; }
+                .report-sheet { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+              }
+            </style>
+          </head>
+          <body>
+            ${contentHtml}
             <script>
               window.addEventListener("load", function () {
                 setTimeout(function () {
@@ -3490,6 +3767,9 @@
     window.onChangeCetakKelas = onChangeCetakKelas;
     window.renderReportCard = renderReportCard;
     window.printReportCard = printReportCard;
+    window.renderRekapNilaiTab = renderRekapNilaiTab;
+    window.downloadRekapCsv = downloadRekapCsv;
+    window.printRekapNilai = printRekapNilai;
     window.handleAddClassAndWali = handleAddClassAndWali;
     window.startEditClassAndWali = startEditClassAndWali;
     window.cancelEditClassAndWali = cancelEditClassAndWali;

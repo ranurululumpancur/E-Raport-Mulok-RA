@@ -540,33 +540,111 @@
                 </p>
                 <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
                   <button type="button" onclick="switchTab('input-raport')"
-                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs ui-micro-btn cursor-pointer">
-                    ✏️ Mulai Input Raport
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs ui-micro-btn cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span>Mulai Input Raport</span>
                   </button>
                   <button type="button" onclick="switchTab('cetak-raport')"
-                    class="px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold ui-micro-btn cursor-pointer">
-                    🖨️ Buka Cetak Raport
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs sm:text-sm font-semibold ui-micro-btn cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span>Buka Cetak Raport</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Ilustrasi Edukatif Anak RA/TK -->
+              <!-- Ilustrasi Animasi 3D Guru Muslimah RA/TK -->
               <div class="shrink-0 anim-float">
-                <svg class="w-36 h-28 sm:w-44 sm:h-32 drop-shadow-sm" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="90" cy="72" r="54" fill="#FFFFFF" fill-opacity="0.85" />
-                  <circle cx="38" cy="34" r="8" fill="#FDE047" />
-                  <circle cx="146" cy="30" r="6" fill="#F9A8D4" />
-                  <circle cx="148" cy="108" r="7" fill="#7DD3FC" />
-                  <circle cx="90" cy="56" r="21" fill="#FDE68A" stroke="#F59E0B" stroke-width="2" />
-                  <path d="M71 46C73 34 107 34 109 46H71Z" fill="#10B981" stroke="#047857" stroke-width="1.8" />
-                  <circle cx="83" cy="57" r="2.5" fill="#1E293B" />
-                  <circle cx="97" cy="57" r="2.5" fill="#1E293B" />
-                  <circle cx="77" cy="62" r="3" fill="#FDA4AF" fill-opacity="0.7" />
-                  <circle cx="103" cy="62" r="3" fill="#FDA4AF" fill-opacity="0.7" />
-                  <path d="M84 65C86.5 69 93.5 69 96 65" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M64 102C64 85 116 85 116 102V112H64V102Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2" />
-                  <path d="M62 96L90 104L118 96V116L90 124L62 116V96Z" fill="#FFFFFF" stroke="#10B981" stroke-width="2" />
-                  <line x1="90" y1="104" x2="90" y2="124" stroke="#10B981" stroke-width="1.8" />
+                <svg class="w-40 h-32 sm:w-48 sm:h-36 drop-shadow-md" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi 3D Guru Muslimah">
+                  <defs>
+                    <radialGradient id="guruBackdrop3d" cx="40%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                      <stop offset="70%" stop-color="#ECFDF5" stop-opacity="0.9" />
+                      <stop offset="100%" stop-color="#D1FAE5" stop-opacity="0.85" />
+                    </radialGradient>
+                    <linearGradient id="hijabOuter3d" x1="55" y1="22" x2="145" y2="122" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#34D399" />
+                      <stop offset="48%" stop-color="#10B981" />
+                      <stop offset="100%" stop-color="#047857" />
+                    </linearGradient>
+                    <linearGradient id="hijabInner3d" x1="72" y1="36" x2="128" y2="96" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#A7F3D0" />
+                      <stop offset="100%" stop-color="#34D399" />
+                    </linearGradient>
+                    <radialGradient id="faceSkin3d" cx="42%" cy="36%" r="60%">
+                      <stop offset="0%" stop-color="#FFF5EB" />
+                      <stop offset="65%" stop-color="#FDE2C4" />
+                      <stop offset="100%" stop-color="#F3C396" />
+                    </radialGradient>
+                    <linearGradient id="gamis3d" x1="65" y1="96" x2="135" y2="146" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38BDF8" />
+                      <stop offset="55%" stop-color="#0284C7" />
+                      <stop offset="100%" stop-color="#0369A1" />
+                    </linearGradient>
+                    <linearGradient id="bookCover3d" x1="62" y1="106" x2="138" y2="138" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FBBF24" />
+                      <stop offset="100%" stop-color="#D97706" />
+                    </linearGradient>
+                    <filter id="softDrop3d" x="-15%" y="-15%" width="130%" height="135%">
+                      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#065F46" flood-opacity="0.18" />
+                    </filter>
+                  </defs>
+
+                  <!-- Lingkaran Latar & Ornamen Melayang -->
+                  <circle cx="100" cy="82" r="64" fill="url(#guruBackdrop3d)" />
+                  <circle cx="38" cy="36" r="8" fill="#FDE047" />
+                  <circle cx="35" cy="33" r="3" fill="#FEF9C3" />
+                  <circle cx="164" cy="34" r="7" fill="#F9A8D4" />
+                  <circle cx="162" cy="32" r="2.5" fill="#FCE7F3" />
+                  <circle cx="166" cy="118" r="8" fill="#7DD3FC" />
+                  <path d="M42 112L44.5 117.5L50 120L44.5 122.5L42 128L39.5 122.5L34 120L39.5 117.5L42 112Z" fill="#FBBF24" />
+
+                  <!-- Karakter 3D Guru Muslimah -->
+                  <g filter="url(#softDrop3d)">
+                    <!-- Badan / Gamis -->
+                    <path d="M58 134C58 108 75 96 100 96C125 96 142 108 142 134V140H58V134Z" fill="url(#gamis3d)" />
+                    <!-- Lipatan Hijab Menjuntai (Khimar 3D) -->
+                    <path d="M62 64C62 36 78 22 100 22C122 22 138 36 138 64C138 86 130 112 100 116C70 112 62 86 62 64Z" fill="url(#hijabOuter3d)" />
+                    <!-- Highlight 3D di Puncak Hijab -->
+                    <path d="M76 33C84 26 116 26 124 33" stroke="#A7F3D0" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75" />
+                    <!-- Ciput / Inner Hijab -->
+                    <ellipse cx="100" cy="61" rx="26" ry="27" fill="url(#hijabInner3d)" />
+                    <!-- Wajah 3D -->
+                    <ellipse cx="100" cy="63" rx="22" ry="23" fill="url(#faceSkin3d)" />
+                    <!-- Alis Ramah -->
+                    <path d="M87 54C89.5 52 93 52 95 53.5" stroke="#78350F" stroke-width="2" stroke-linecap="round" />
+                    <path d="M105 53.5C107 52 110.5 52 113 54" stroke="#78350F" stroke-width="2" stroke-linecap="round" />
+                    <!-- Mata Berkilau 3D -->
+                    <circle cx="91" cy="60.5" r="3.2" fill="#1E293B" />
+                    <circle cx="90" cy="59.3" r="1.2" fill="#FFFFFF" />
+                    <circle cx="109" cy="60.5" r="3.2" fill="#1E293B" />
+                    <circle cx="108" cy="59.3" r="1.2" fill="#FFFFFF" />
+                    <!-- Pipi Merona -->
+                    <ellipse cx="84.5" cy="66.5" rx="3.8" ry="2.3" fill="#FDA4AF" fill-opacity="0.7" />
+                    <ellipse cx="115.5" cy="66.5" rx="3.8" ry="2.3" fill="#FDA4AF" fill-opacity="0.7" />
+                    <!-- Senyum Hangat -->
+                    <path d="M93.5 70.5C96.5 74.5 103.5 74.5 106.5 70.5" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" />
+                    <!-- Bros Bunga Kecil di Dada Hijab -->
+                    <circle cx="100" cy="95" r="4" fill="#FDE047" stroke="#F59E0B" stroke-width="1.2" />
+
+                    <!-- Kitab / Buku Raport Terbuka 3D di Tangan -->
+                    <path d="M64 109L100 117L136 109V135L100 143L64 135V109Z" fill="url(#bookCover3d)" />
+                    <path d="M67 107L100 115L133 107V131L100 139L67 131V107Z" fill="#FFFFFF" />
+                    <line x1="100" y1="115" x2="100" y2="139" stroke="#CBD5E1" stroke-width="2" />
+                    <line x1="74" y1="116" x2="93" y2="120" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="74" y1="122" x2="93" y2="126" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="107" y1="120" x2="126" y2="116" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="107" y1="126" x2="126" y2="122" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
+
+                    <!-- Tangan Memegang Buku -->
+                    <circle cx="67" cy="121" r="5" fill="#FDE2C4" stroke="#EAB38F" stroke-width="1.2" />
+                    <circle cx="133" cy="121" r="5" fill="#FDE2C4" stroke="#EAB38F" stroke-width="1.2" />
+                  </g>
                 </svg>
               </div>
             </div>
@@ -2905,7 +2983,7 @@
       const formattedTanggalRaport = formatIndonesianDate(s.tanggalRaport);
 
       const defaultLogoSvg = `
-        <svg class="w-16 h-16 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="w-24 h-24 sm:w-[104px] sm:h-[104px] shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M40 6L70 22V44C70 60 56.8 71.2 40 75C23.2 71.2 10 60 10 44V22L40 6Z" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
           <path d="M40 13L62 25V43C62 55.6 52.2 64.5 40 68C27.8 64.5 18 55.6 18 43V25L40 13Z" fill="#ffffff"/>
           <circle cx="40" cy="40" r="14" fill="#fef08a" stroke="#15803d" stroke-width="2"/>
@@ -2915,7 +2993,7 @@
 
       const resolvedLogoUrl = normalizeLogoUrl(s.logoUrl);
       const logoMarkup = resolvedLogoUrl
-        ? `<img src="${escapeHtml(resolvedLogoUrl)}" alt="Logo Sekolah" class="w-16 h-16 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none">${defaultLogoSvg}</div>`
+        ? `<img src="${escapeHtml(resolvedLogoUrl)}" alt="Logo Sekolah" class="w-24 h-24 sm:w-[104px] sm:h-[104px] object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none">${defaultLogoSvg}</div>`
         : defaultLogoSvg;
 
       const sectionsHtml = categories
@@ -2974,11 +3052,11 @@
       return `
         <div id="printableReportSheet" class="report-sheet bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-4xl mx-auto text-slate-900">
           <!-- KOP RAPORT -->
-          <div class="flex items-center gap-4 pb-3 border-b-4 border-slate-900 mb-4 avoid-break">
-            <div class="shrink-0">
+          <div class="flex items-center gap-4 sm:gap-5 pb-3.5 border-b-4 border-slate-900 mb-4 avoid-break">
+            <div class="w-24 sm:w-[104px] flex items-center justify-center shrink-0">
               ${logoMarkup}
             </div>
-            <div class="flex-1 text-center">
+            <div class="flex-1 text-center sm:pr-6">
               <p class="text-sm sm:text-base font-extrabold tracking-wide text-slate-900 uppercase">RAPORT MUATAN LOKAL</p>
               <h1 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">${escapeHtml(s.name || 'RA “NURUL ULUM”')}</h1>
               <p class="text-xs font-semibold text-slate-800 mt-0.5">
@@ -3042,6 +3120,9 @@
 
       const sheetEl = document.getElementById("printableReportSheet");
       const sheetHtml = sheetEl ? sheetEl.outerHTML : buildReportCardHtml(classId, studentId);
+      const footerLeftText = `${student.name} | NIS: ${student.nis || "-"}`
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"');
 
       const printWin = window.open("", "_blank", "width=900,height=700");
       if (printWin) {
@@ -3055,9 +3136,25 @@
             <script src="https://cdn.tailwindcss.com"><\/script>
             <style>
               body { font-family: 'Inter', sans-serif; background: #ffffff; padding: 12px; }
+              @page {
+                size: A4 portrait;
+                margin: 12mm 12mm 15mm 12mm;
+                @bottom-left {
+                  content: "${footerLeftText}";
+                  font-family: 'Inter', sans-serif;
+                  font-size: 9pt;
+                  color: #475569;
+                }
+                @bottom-right {
+                  content: counter(page) "/" counter(pages);
+                  font-family: 'Inter', sans-serif;
+                  font-size: 9pt;
+                  color: #475569;
+                }
+              }
               @media print {
                 body { padding: 0; margin: 0; }
-                .report-sheet { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+                .report-sheet { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
               }
             </style>
           </head>

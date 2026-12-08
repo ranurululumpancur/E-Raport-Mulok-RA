@@ -666,7 +666,12 @@
             <div class="bg-white rounded-2xl border border-emerald-100 p-5 shadow-2xs ui-card-hover reveal-on-scroll">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Total Siswa</span>
-                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">👧🏻</span>
+                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
               </div>
               <p id="statTotalSiswa" data-counter-target="0" class="text-3xl font-extrabold text-slate-800 mt-2">0</p>
               <p id="statTotalSiswaSub" class="text-xs text-slate-500 mt-1">Siswa aktif terdaftar</p>
@@ -1090,7 +1095,11 @@
                 </button>
                 <button type="button" onclick="printRekapNilai()"
                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold shadow-xs ui-micro-btn cursor-pointer">
-                  <span>🖨️ Cetak Arsip</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                  </svg>
+                  <span>Cetak Arsip</span>
                 </button>
               </div>
             </div>
@@ -3180,16 +3189,16 @@
           <html lang="id">
           <head>
             <meta charset="UTF-8" />
-            <title>&nbsp;</title>
+            <title></title>
             <script src="https://cdn.tailwindcss.com"><\/script>
             <style>
               body { font-family: 'Inter', sans-serif; background: #ffffff; padding: 12px; }
               @page {
                 size: A4 portrait;
-                margin: 10mm 12mm 15mm 12mm;
-                @top-left { content: none; }
-                @top-center { content: none; }
-                @top-right { content: none; }
+                margin: 0mm 12mm 14mm 12mm;
+                @top-left { content: ""; }
+                @top-center { content: ""; }
+                @top-right { content: ""; }
                 @bottom-left {
                   content: "${footerLeftText}";
                   font-family: 'Inter', sans-serif;
@@ -3204,8 +3213,13 @@
                 }
               }
               @media print {
-                body { padding: 0; margin: 0; }
-                .report-sheet { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+                html, body { padding: 0; margin: 0; }
+                .report-sheet {
+                  border: none !important;
+                  box-shadow: none !important;
+                  max-width: 100% !important;
+                  padding: 12mm 0 0 0 !important;
+                }
               }
             </style>
           </head>
@@ -3213,6 +3227,7 @@
             ${sheetHtml}
             <script>
               window.addEventListener("load", function () {
+                document.title = "";
                 setTimeout(function () {
                   window.print();
                 }, 250);
